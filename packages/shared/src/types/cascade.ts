@@ -26,3 +26,19 @@ export interface CascadeMetadata {
   mode: "cascade" | "iframe";
 }
 
+// ── Connection Pool ──
+
+export enum ConnectionState {
+  CONNECTED = "connected",
+  DISCONNECTED = "disconnected",
+  RECONNECTING = "reconnecting",
+}
+
+// ── Response Monitor ──
+
+export enum ResponsePhase {
+  IDLE = "idle",
+  THINKING = "thinking",
+  RESPONDING = "responding",
+  COMPLETE = "complete",
+}
