@@ -226,9 +226,7 @@ export function useClickPassthrough({ cascadeId, shadowRef }: Options): Result {
         }
 
         // Detect undo button click — restore sent text to input
-        const undoEl = el.closest("[data-tooltip-id^='undo-tooltip']") ||
-                       el.querySelector("[data-tooltip-id^='undo-tooltip']");
-        if (undoEl || el.getAttribute("data-tooltip-id")?.startsWith("undo-tooltip")) {
+        if (el.closest("[data-tooltip-id^='undo-tooltip']")) {
           window.dispatchEvent(new CustomEvent("ag-undo", { detail: { cascadeId: id } }));
         }
 

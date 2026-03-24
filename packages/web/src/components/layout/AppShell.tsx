@@ -96,7 +96,10 @@ export function AppShell({ title, children, onOpenProject, view, onViewChange }:
 
       {/* Cascade List */}
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
-        <CascadeList onSelect={closeFn} />
+        <CascadeList onSelect={() => {
+          onViewChange("chat");
+          closeFn?.();
+        }} />
       </div>
 
       {/* Sidebar Footer */}
